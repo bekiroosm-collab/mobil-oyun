@@ -21,7 +21,7 @@ function save(){try{localStorage.setItem('gecebufesi.v1',JSON.stringify(data))}c
 function tone(f=520,d=.08){if(!data.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let o=ac.createOscillator(),v=ac.createGain();o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(.07,ac.currentTime);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(v);v.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 function toast(s){$('toast').textContent=s;$('toast').classList.add('on');toastTimer=1.1}
 function show(m){mode=m;for(let id of ['menu','end','shop','paused'])$(id).classList.toggle('hide',id!==m);$('bank').textContent=money(data.bank);$('night').textContent=data.night;$('best').textContent=money(data.best);$('sound').textContent='SES: '+(data.sound?'AÇIK':'KAPALI');if(m==='shop')renderShop();if(m!=='play')$('toast').classList.remove('on')}
-function customer(){let pool=recipes.filter(r=>r.unlock<=data.menu);let r=pick(pool),pat=Math.max(16,27-Math.min(9,(data.night-1)*1.5))+data.patience*4+r.steps.length*1.6;return {id:++uid,face:pick(faces),r,pat,max:pat}}
+function customer(){let pool=recipes.filter(r=>r.unlock<=data.menu);let r=pick(pool),pat=Math.max(16,27-Math.min(9,(data.night-1)*1.5))+data.patience*4+r.steps.length*1.6;return {id:++uid,face:pick(faces),r,p:pat,max:pat}}
 function choose(i){if(mode!=='play'||!customers[i]||i===selected)return;selected=i;steps=[];renderOrder();renderQueue();tone(350,.04)}
 function selectNext(){selected=customers.findIndex(Boolean);steps=[];renderOrder()}
 function addCustomer(){let i=customers.findIndex(x=>!x);if(i<0)return;customers[i]=customer();if(selected<0)selectNext();renderQueue()}
